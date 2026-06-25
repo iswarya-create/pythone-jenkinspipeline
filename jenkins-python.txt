@@ -1,0 +1,22 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = "python-project"
+        DOCKER_HUB = "reshma0209"
+        BUILD_TAG = "${BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Install & Test') {
+            steps {
+                sh '''
+                    python3 -m venv venv
+                    . venv/bin/activate
+                    pip install --upgrade pip
+                    pip install -r app/requirements.txt
+                '''
+            }
+        }
+    }
+}
